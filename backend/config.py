@@ -41,12 +41,26 @@ TOP_K_RESULTS = int(os.getenv("TOP_K_RESULTS", "3"))
 
 # Upload Constraints
 MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024  # 10 MB limit
-ALLOWED_MIME_TYPES = ["application/pdf"]
+SUPPORTED_EXTENSIONS = {".pdf", ".txt", ".md", ".csv", ".docx"}
+ALLOWED_MIME_TYPES = [
+    "application/pdf",
+    "text/plain",
+    "text/markdown",
+    "text/csv",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+]
 
 # Server configs
 HOST = os.getenv("HOST", "127.0.0.1")
 PORT = int(os.getenv("PORT", "8000"))
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:8000,http://127.0.0.1:8000").split(",")
+    if origin.strip()
+]
 
 # Supabase Authentication Configurations
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip()
 SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY", "").strip()
+SUPABASE_JWT_SECRET = os.getenv("SUPABASE_JWT_SECRET", "").strip()
+REQUIRE_AUTH = os.getenv("REQUIRE_AUTH", "").strip().lower() in {"1", "true", "yes"}

@@ -3,11 +3,12 @@ venv/
 env/
 ENV/
 
-# Python Cache
+# Python Cache & Test Artifacts
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
+.pytest_cache/
 
 # Environment Variables & Secrets
 .env

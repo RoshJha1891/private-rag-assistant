@@ -31,6 +31,8 @@
   --accent-primary: #4F46E5;      /* Vibrant Indigo */
   --accent-primary-hover: #4338CA;
   --accent-secondary: #F43F5E;    /* Warm Rose */
+  --accent-soft-bg: #EEF2FF;
+  --accent-soft-border: #C7D2FE;
 
   --text-primary: #111827;        /* Charcoal Black */
   --text-secondary: #6B7280;      /* Medium Slate */
@@ -40,6 +42,16 @@
   --status-success: #10B981;      /* Crisp Green */
   --status-error: #EF4444;        /* Clean Red */
   --status-warning: #F59E0B;
+
+  --code-bg: #F3F4F6;
+  --pre-bg: #111827;
+  --pre-text: #F9FAFB;
+  --user-avatar-bg: #374151;
+  --backdrop-overlay: rgba(17, 24, 39, 0.45);
+  --success-text-strong: #065F46;
+  --warning-surface: #FFFBEB;
+  --warning-border: #FDE68A;
+  --warning-text-strong: #92400E;
 
   /* Aliases for backwards compatibility */
   --bg-canvas: var(--bg-main);
@@ -148,6 +160,61 @@
   --z-toast: 1000;
 }
 
+/* ==========================================================================
+   Dark Mode Theme Overrides (Reverses lighting seamlessly)
+   ========================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-main: #0B0F19;
+  --bg-surface: #111827;
+  --bg-surface-elevated: #1F2937;
+  --bg-surface-hover: #1E293B;
+  --bg-input: #161E2E;
+
+  --border-light: #1F2937;
+  --border-subtle: #1F2937;
+  --border-medium: #374151;
+  --border-strong: #4B5563;
+  --border-focus: #6366F1;
+
+  --accent-primary: #6366F1;
+  --accent-primary-hover: #818CF8;
+  --accent-secondary: #FB7185;
+  --accent-soft-bg: rgba(99, 102, 241, 0.16);
+  --accent-soft-border: rgba(99, 102, 241, 0.35);
+
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --text-tertiary: #6B7280;
+  --text-disabled: #4B5563;
+
+  --bg-canvas-subtle: #111827;
+  --primary-glow: rgba(99, 102, 241, 0.25);
+
+  --success-surface: rgba(16, 185, 129, 0.14);
+  --success-border: rgba(16, 185, 129, 0.35);
+  --success-text-strong: #34D399;
+
+  --danger-surface: rgba(239, 68, 68, 0.14);
+  --danger-border: rgba(239, 68, 68, 0.35);
+
+  --warning-surface: rgba(245, 158, 11, 0.12);
+  --warning-border: rgba(245, 158, 11, 0.35);
+  --warning-text-strong: #FCD34D;
+
+  --code-bg: #1F2937;
+  --pre-bg: #070B14;
+  --pre-text: #F9FAFB;
+  --user-avatar-bg: #4B5563;
+  --backdrop-overlay: rgba(0, 0, 0, 0.7);
+
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.45), 0 1px 2px -1px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 10px -1px rgba(0, 0, 0, 0.55), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 24px -3px rgba(0, 0, 0, 0.65), 0 4px 8px -4px rgba(0, 0, 0, 0.5);
+}
+
 /* CSS Reset & Clean Base Sizing */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -168,6 +235,7 @@ body {
   line-height: var(--line-height-normal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -266,4 +334,35 @@ ul, ol {
   color: var(--accent-primary);
   font-size: var(--text-xs);
   font-weight: var(--font-medium);
+}
+
+/* Theme Toggle Button (Shared between Home & App Workspace) */
+.theme-toggle-btn {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--space-1-5) var(--space-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-toggle-btn svg {
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-medium);
 }

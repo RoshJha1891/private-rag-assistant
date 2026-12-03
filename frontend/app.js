@@ -27,6 +27,25 @@ document.addEventListener("DOMContentLoaded", () => {
   let isAgentMode = false;
   let isSubmitting = false;
   let chatHistory = [];
+  const SUPPORTED_EXTENSIONS = [".pdf", ".txt", ".md", ".csv", ".docx"];
+
+  // Authenticated fetch helper
+  async function authFetch(url, options = {}) {
+    if (window.KnowledgeAuth?.ready) {
+      await window.KnowledgeAuth.ready;
+    }
+    const headers = new Headers(options.headers || {});
+    const token = window.KnowledgeAuth?.getAccessToken?.();
+    if (token) {
+      headers.set("Authorization", `Bearer ${token}`);
+    }
+    const response = await fetch(url, { ...options, headers });
+    if (response.status === 401) {
+      window.KnowledgeAuth?.openModal?.("login");
+      throw new Error("Authentication required. Please sign in to access your workspace.");
+    }
+    return response;
+  }
 
   // Clear Chat Button
   const clearChatBtn = document.getElementById("clearChatBtn");
@@ -45,6 +64,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initial Load
   checkHealth();
   fetchDocuments();
+
+  // Refresh documents when auth session changes
+  window.addEventListener("knowledge-auth-changed", () => {
+    fetchDocuments();
+  });
 
   // Sidebar Mobile Toggle & Backdrop
   const sidebarBackdrop = document.getElementById("sidebarBackdrop");
@@ -128,8 +152,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Upload Logic
   async function handleFileUpload(file) {
-    if (!file.name.toLowerCase().endsWith(".pdf")) {
-      showToast("Only PDF documents are supported.", "error");
+    const lowerName = file.name.toLowerCase();
+    const hasSupportedExt = SUPPORTED_EXTENSIONS.some((ext) => lowerName.endsWith(ext));
+    if (!hasSupportedExt) {
+      showToast(`Unsupported file. Use ${SUPPORTED_EXTENSIONS.join(", ")}.`, "error");
       return;
     }
 
@@ -145,7 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
     formData.append("file", file);
 
     try {
-      const response = await fetch("/upload", {
+      const response = await authFetch("/upload", {
         method: "POST",
         body: formData,
       });
@@ -168,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Fetch Documents List
   async function fetchDocuments() {
     try {
-      const res = await fetch("/documents");
+      const res = await authFetch("/documents");
       if (!res.ok) return;
 
       const data = await res.json();
@@ -223,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
         e.stopPropagation();
         if (!confirm(`Delete "${doc.filename}" and its vector chunks?`)) return;
         try {
-          const res = await fetch(`/documents/${encodeURIComponent(doc.filename)}`, { method: "DELETE" });
+          const res = await authFetch(`/documents/${encodeURIComponent(doc.filename)}`, { method: "DELETE" });
           const data = await res.json();
           if (!res.ok) throw new Error(data.detail || "Deletion failed");
           showToast(`Deleted "${doc.filename}"`, "success");
@@ -245,7 +271,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
-      const res = await fetch("/reset", { method: "POST" });
+      const res = await authFetch("/reset", { method: "POST" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || "Reset failed");
 
@@ -329,7 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let receivedSources = [];
 
     try {
-      const response = await fetch("/chat/stream", {
+      const response = await authFetch("/chat/stream", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -343,8 +369,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const errJson = await response.json().catch(() => ({}));
         throw new Error(errJson.detail || `Server error (${response.status})`);
       }
-
-      thinkingBar.style.display = "none";
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder("utf-8");
@@ -363,9 +387,13 @@ document.addEventListener("DOMContentLoaded", () => {
           if (trimmed.startsWith("data: ")) {
             try {
               const event = JSON.parse(trimmed.slice(6));
-              if (event.type === "sources") {
+              if (event.type === "status") {
+                thinkingBar.style.display = "flex";
+                thinkingStatus.textContent = event.content || "Agent working...";
+              } else if (event.type === "sources") {
                 receivedSources = event.sources || [];
               } else if (event.type === "token") {
+                thinkingBar.style.display = "none";
                 accumulatedText += event.content;
                 contentDiv.innerHTML = formatMarkdown(accumulatedText);
                 contentDiv.appendChild(cursor);

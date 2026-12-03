@@ -4,13 +4,19 @@
 
 let supabaseClient = null;
 let currentAuthMode = 'login'; // 'login' | 'signup'
+let currentAccessToken = null;
+let authReadyResolver = null;
+const authReadyPromise = new Promise((resolve) => {
+  authReadyResolver = resolve;
+});
 
 // Initialize on DOM Ready
 document.addEventListener('DOMContentLoaded', async () => {
   await initSupabaseClient();
   injectAuthModal();
   bindGlobalAuthTriggers();
-  checkCurrentSession();
+  await checkCurrentSession();
+  if (authReadyResolver) authReadyResolver();
 });
 
 /**
@@ -42,7 +48,7 @@ async function initSupabaseClient() {
 
       // Setup state change listener
       supabaseClient.auth.onAuthStateChange((event, session) => {
-        handleAuthStateChanged(session ? session.user : null);
+        handleAuthStateChanged(session ? session.user : null, session ? session.access_token : null);
       });
     } else {
       console.warn('[Supabase Auth] Missing SUPABASE_URL or SUPABASE_ANON_KEY.');
@@ -57,22 +63,28 @@ async function initSupabaseClient() {
  */
 async function checkCurrentSession() {
   if (!supabaseClient) {
+    currentAccessToken = null;
     updateAuthUI(null, false);
     return;
   }
 
   try {
     const { data: { session } } = await supabaseClient.auth.getSession();
-    handleAuthStateChanged(session ? session.user : null);
+    handleAuthStateChanged(session ? session.user : null, session ? session.access_token : null);
   } catch (err) {
     console.error('[Supabase Auth] Failed to restore session:', err);
+    currentAccessToken = null;
     updateAuthUI(null, true);
   }
 }
 
-function handleAuthStateChanged(user) {
+function handleAuthStateChanged(user, accessToken = null) {
+  currentAccessToken = accessToken || null;
   const isConfigured = Boolean(supabaseClient);
   updateAuthUI(user, isConfigured);
+  window.dispatchEvent(new CustomEvent('knowledge-auth-changed', {
+    detail: { user, accessToken: currentAccessToken, isConfigured }
+  }));
 }
 
 /**
@@ -568,6 +580,9 @@ function escapeHtml(str) {
 
 // Expose functions globally for custom triggers
 window.KnowledgeAuth = {
+  ready: authReadyPromise,
+  getAccessToken: () => currentAccessToken,
+  isConfigured: () => Boolean(supabaseClient),
   openModal: openAuthModal,
   closeModal: closeAuthModal,
   signOut: handleSignOut

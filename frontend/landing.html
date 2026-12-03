@@ -8,9 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="landing.css">
-  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="tokens.css?v=20261203">
+  <link rel="stylesheet" href="landing.css?v=20261203">
+  <link rel="stylesheet" href="auth.css?v=20261203">
+  <script src="theme.js?v=20261203"></script>
 </head>
 <body>
   <!-- Ambient Glow Background Orbs -->
@@ -41,7 +42,7 @@
 
   <!-- Navigation Bar -->
   <header class="site-header">
-    <a href="/" class="brand-wrapper" title="KnowledgeAI Landing Page">
+    <a href="/" class="brand-wrapper" title="KnowledgeAI Home">
       <div class="brand-logo-box">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
@@ -64,6 +65,23 @@
     </nav>
 
     <div class="nav-actions">
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark Mode" aria-pressed="false" title="Switch to Dark Mode">
+        <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" style="display: none;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <span class="theme-toggle-label">Dark</span>
+      </button>
       <div id="authNavContainer"></div>
       <a href="/app.html" class="nav-cta-btn" id="navLaunchBtn">
         <span>Open Assistant</span>
@@ -472,7 +490,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth.js"></script>
-  <script src="landing.js"></script>
+  <script src="auth.js?v=20261203"></script>
+  <script src="landing.js?v=20261203"></script>
 </body>
 </html>
