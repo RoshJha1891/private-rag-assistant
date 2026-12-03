@@ -1,0 +1,42 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 590 >>
+stream
+BT /F1 16 Tf 50 750 Td (AWS Cloud Architecture Notes) Tj ET
+BT /F1 11 Tf 50 710 Td
+(Amazon EC2 (Elastic Compute Cloud) provides secure and resizable compute) Tj T*
+(capacity in the cloud.) Tj T*
+T*
+(The on-demand hourly pricing for a t3.medium general-purpose instance is) Tj T*
+(0.0416 dollars per hour in US East.) Tj T*
+T*
+(Amazon S3 (Simple Storage Service) is built to store and retrieve any) Tj T*
+(amount of data with 99.999999999 percent durability.) Tj T*
+T*
+(A company using EC2 can configure automatic scaling to handle peak traffic) Tj T*
+(during product launches.) Tj T*
+T*
+ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+9
+%%EOF

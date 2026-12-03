@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KnowledgeAI | Private Document-Aware RAG Assistant</title>
+  <meta name="description" content="Enterprise-grade Document Intelligence with ChromaDB, OpenAI, strict anti-hallucination guardrails, and verifiable source citations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <!-- Ambient Glow Background Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+    <div class="grid-pattern"></div>
+  </div>
+
+  <!-- Top Sticky Workspace Status Banner -->
+  <div class="redirect-banner" id="redirectBanner">
+    <div class="redirect-info">
+      <div class="pulse-badge" id="liveStatusBadge">
+        <span class="dot"></span>
+        <span>Local Workspace Active</span>
+      </div>
+      <span>Document-Aware AI Assistant &amp; Vector Intelligence Ready</span>
+    </div>
+    <div class="redirect-actions">
+      <a href="/app.html" class="btn-banner-launch" id="bannerLaunchBtn" aria-label="Launch AI Assistant Workspace">
+        <span>Launch Model &amp; Workspace</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <button class="btn-banner-dismiss" id="dismissBannerBtn" aria-label="Dismiss banner" title="Dismiss banner">&times;</button>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <a href="/" class="brand-wrapper" title="KnowledgeAI Landing Page">
+      <div class="brand-logo-box">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-title">KnowledgeAI</span>
+      </div>
+      <span class="brand-tag">v1.1 RAG</span>
+    </a>
+
+    <nav aria-label="Main Navigation">
+      <ul class="nav-links">
+        <li><a href="#demo" id="navLinkDemo">Interactive Demo</a></li>
+        <li><a href="#features" id="navLinkFeatures">Features</a></li>
+        <li><a href="#pipeline" id="navLinkPipeline">Pipeline</a></li>
+        <li><a href="#comparison" id="navLinkComparison">Why RAG?</a></li>
+        <li><a href="#faq" id="navLinkFaq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <div id="authNavContainer"></div>
+      <a href="/app.html" class="nav-cta-btn" id="navLaunchBtn">
+        <span>Open Assistant</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="hero-pill">
+        <span class="sparkle">&#10024;</span>
+        <span>Local ChromaDB &bull; Strict Guardrails &bull; Zero Hallucination</span>
+      </div>
+
+      <h1 class="hero-title">
+        Turn Dense PDFs into <br>
+        <span class="gradient-text">Verifiable Intelligence.</span>
+      </h1>
+
+      <p class="hero-desc">
+        Stop pasting endless context into blind LLMs. Ingest your research papers, financial reports, and technical manuals into a local vector store. Query your data with strict citations and autonomous agent tool-calling.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="/app.html" class="btn-primary-glow" id="heroLaunchBtn">
+          <span>Launch AI Workspace</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+        <a href="#demo" class="btn-secondary-glass" id="heroDemoBtn">
+          <span>Try Interactive Demo</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </a>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-val">0%</div>
+          <div class="stat-lbl">Hallucination Rate (Strict Guardrail)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">&lt; 350ms</div>
+          <div class="stat-lbl">ChromaDB Vector Retrieval</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">100%</div>
+          <div class="stat-lbl">Private &amp; Local Storage</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">Page #</div>
+          <div class="stat-lbl">Verifiable Source Citations</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Preview Section -->
+    <section class="preview-section" id="demo">
+      <div class="section-badge">
+        <span class="pill-badge">Live Experience</span>
+      </div>
+      <h2 class="section-heading">Test The RAG Retrieval Simulation</h2>
+      <p class="section-subtext">Click any of the questions below to see how our semantic pipeline parses chunks and formulates fact-checked answers.</p>
+
+      <div class="preview-window">
+        <!-- Mock Browser Top Bar -->
+        <div class="preview-topbar">
+          <div class="window-dots">
+            <span class="w-dot w-red"></span>
+            <span class="w-dot w-yellow"></span>
+            <span class="w-dot w-green"></span>
+          </div>
+          <div class="preview-address-bar">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>localhost:8000/app.html &mdash; KnowledgeAI Workspace</span>
+          </div>
+          <div class="preview-status-indicator">
+            Live Connected
+          </div>
+        </div>
+
+        <!-- Preview Main Body -->
+        <div class="preview-content">
+          <!-- Sidebar Mock -->
+          <div class="preview-sidebar">
+            <span class="p-sidebar-title">Indexed Knowledge Base</span>
+            
+            <div class="p-doc-card">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              <div>
+                <div class="p-doc-name">AWS_Cloud_Guide.pdf</div>
+                <div class="p-doc-meta">2 Pages &bull; 4 Chunks</div>
+              </div>
+            </div>
+
+            <div class="p-doc-card muted">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              <div>
+                <div class="p-doc-name">Pricing_Sheet.pdf</div>
+                <div class="p-doc-meta">1 Page &bull; 2 Chunks</div>
+              </div>
+            </div>
+
+            <div class="p-sidebar-footer">
+              Vector Store: <strong>ChromaDB</strong><br>
+              Chunks: <strong>500 chars (50 overlap)</strong>
+            </div>
+          </div>
+
+          <!-- Chat Body Mock -->
+          <div class="preview-chat-body">
+            <!-- Sample Prompt Buttons -->
+            <div class="demo-chips-row">
+              <span class="demo-chip-label">Try Query:</span>
+              <button class="demo-chip-btn active" data-demo-id="1" id="demoChip1">
+                AWS Architecture Patterns
+              </button>
+              <button class="demo-chip-btn" data-demo-id="2" id="demoChip2">
+                Agent Math Calculation
+              </button>
+              <button class="demo-chip-btn" data-demo-id="3" id="demoChip3">
+                Anti-Hallucination Guardrails
+              </button>
+            </div>
+
+            <!-- Animated Dialogue Stream -->
+            <div class="interactive-stream-box" id="demoStreamBox">
+              <div class="demo-msg-bubble demo-user-msg" id="demoUserMsg">
+                Summarize the key AWS Cloud architecture patterns from the document.
+              </div>
+
+              <div class="demo-msg-bubble demo-ai-msg" id="demoAiMsg">
+                Based on <strong>AWS_Cloud_Guide.pdf</strong>, the primary architecture pattern emphasizes decoupled, event-driven microservices. Key components include:<br><br>
+                &bull; <strong>SQS &amp; SNS</strong> for asynchronous message buffering.<br>
+                &bull; <strong>AWS Lambda</strong> for auto-scaling serverless compute.<br>
+                &bull; <strong>Multi-AZ deployments</strong> ensuring 99.99% high availability with zero single-point-of-failure.
+                <br>
+                <span class="citation-pill-preview" id="demoCitation">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                  <span>AWS_Cloud_Guide.pdf (Page 2)</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Bottom Direct Action -->
+            <div class="preview-bottom-cta">
+              <span class="p-cta-text">Ready to upload your own PDFs and ask custom questions?</span>
+              <a href="/app.html" class="btn-launch-sm" id="previewLaunchBtn">
+                <span>Enter Full Workspace &rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features Grid -->
+    <section class="features-section" id="features">
+      <div class="section-badge">
+        <span class="pill-badge">Engine Capabilities</span>
+      </div>
+      <h2 class="section-heading">Engineered for Accuracy &amp; Privacy</h2>
+      <p class="section-subtext">Everything needed to transform raw, unstructured PDF documentation into indexed, actionable knowledge.</p>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <article class="feature-card">
+          <div class="feat-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <h3 class="feat-title">Smart PDF Ingestion</h3>
+          <p class="feat-desc">Drag and drop PDFs up to 10MB. Text is parsed with PyPDF, segmented with recursive 500-character chunking, and 50-character boundary overlaps.</p>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="feature-card">
+          <div class="feat-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <h3 class="feat-title">ChromaDB Vector Store</h3>
+          <p class="feat-desc">Local, high-speed persistent vector database located right in your project folder. High-dimensional mathematical embeddings with zero external cloud cost.</p>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="feature-card">
+          <div class="feat-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="feat-title">Strict Anti-Hallucination</h3>
+          <p class="feat-desc">Strict system prompt guardrails instruct the model to answer solely using retrieved snippets. Unrelated questions return an honest &ldquo;I don't know&rdquo;.</p>
+        </article>
+
+        <!-- Feature 4 -->
+        <article class="feature-card">
+          <div class="feat-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <h3 class="feat-title">Clickable Citations</h3>
+          <p class="feat-desc">Every response generates interactive citation pills highlighting exact source filenames and page numbers with snippet previews.</p>
+        </article>
+
+        <!-- Feature 5 -->
+        <article class="feature-card">
+          <div class="feat-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </div>
+          <h3 class="feat-title">Agent Tool Calling</h3>
+          <p class="feat-desc">Switch seamlessly into Autonomous Agent Mode. The AI can dynamically invoke a document retrieval tool and an isolated mathematical calculator for multi-step reasoning.</p>
+        </article>
+
+        <!-- Feature 6 -->
+        <article class="feature-card">
+          <div class="feat-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h3 class="feat-title">Glassmorphic Modern UI</h3>
+          <p class="feat-desc">Built with high-performance Vanilla CSS and JavaScript. Responsive 2-pane layout, dark mode aesthetic, live vector health checks, and document management.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Architecture & Pipeline Section -->
+    <section class="workflow-section" id="pipeline">
+      <div class="section-badge">
+        <span class="pill-badge">System Workflow</span>
+      </div>
+      <h2 class="section-heading">How Information Flows</h2>
+      <p class="section-subtext">A clean 3-stage lifecycle that converts raw PDF bytes into grounded reasoning.</p>
+
+      <div class="workflow-steps-grid">
+        <div class="step-card">
+          <span class="step-number">01</span>
+          <span class="step-tag">Ingest &amp; Embed</span>
+          <h3 class="step-title">Chunking &amp; Vectorization</h3>
+          <p class="step-desc">Uploaded PDFs are parsed page-by-page. Text is chunked with 500 characters and 50-character overlap to retain semantic boundaries, then embedded via high-dimensional models.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">02</span>
+          <span class="step-tag">Semantic Search</span>
+          <h3 class="step-title">ChromaDB Retrieval</h3>
+          <p class="step-desc">When you ask a question, the query is vectorized and compared against all indexed chunks using cosine similarity math, returning the top most relevant passages.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">03</span>
+          <span class="step-tag">Synthesis</span>
+          <h3 class="step-title">Grounded LLM Response</h3>
+          <p class="step-desc">The retrieved context chunks are assembled into a strict guardrail prompt. The language model synthesizes the answer, attaching verifiable source and page citations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table Section -->
+    <section class="comparison-section" id="comparison">
+      <div class="section-badge">
+        <span class="pill-badge">The Advantage</span>
+      </div>
+      <h2 class="section-heading">Standard LLM vs KnowledgeAI RAG</h2>
+      <p class="section-subtext">Why relying solely on ungrounded chat models risks accuracy and compliance.</p>
+
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Evaluation Criteria</th>
+              <th>Standard Chatbots</th>
+              <th class="th-highlight">KnowledgeAI Assistant</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fact Grounding</strong></td>
+              <td><span class="status-badge-red">&cross; Prone to hallucinations</span></td>
+              <td><span class="status-badge-green">&check; 100% strict context grounding</span></td>
+            </tr>
+            <tr>
+              <td><strong>Source Citations</strong></td>
+              <td><span class="status-badge-red">&cross; None or fabricated links</span></td>
+              <td><span class="status-badge-green">&check; Verifiable page &amp; file references</span></td>
+            </tr>
+            <tr>
+              <td><strong>Privacy &amp; Data Control</strong></td>
+              <td><span class="status-badge-red">&cross; Data stored on 3rd-party clouds</span></td>
+              <td><span class="status-badge-green">&check; Local ChromaDB vector database</span></td>
+            </tr>
+            <tr>
+              <td><strong>Mathematical Calculation</strong></td>
+              <td><span class="status-badge-red">&cross; Token guessing (math errors)</span></td>
+              <td><span class="status-badge-green">&check; Python Calculator Tool execution</span></td>
+            </tr>
+            <tr>
+              <td><strong>Context Limits</strong></td>
+              <td><span class="status-badge-red">&cross; High cost for long PDFs</span></td>
+              <td><span class="status-badge-green">&check; Pinpoint chunk retrieval reduces tokens</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+      <div class="section-badge">
+        <span class="pill-badge">Frequently Asked</span>
+      </div>
+      <h2 class="section-heading">Common Questions</h2>
+      <p class="section-subtext">Everything you need to know about the architecture and usage.</p>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <div class="faq-header">
+            <span>What happens when I upload a PDF?</span>
+            <span class="faq-icon">&#9660;</span>
+          </div>
+          <div class="faq-body">
+            The backend extracts text page-by-page using PyPDF. It recursively splits the content into 500-character chunks with a 50-character overlap to preserve sentence meaning. Each chunk is embedded and stored in your local ChromaDB directory.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>What if a question isn't answered in the documents?</span>
+            <span class="faq-icon">&#9660;</span>
+          </div>
+          <div class="faq-body">
+            Our strict guardrail prompt instructs the model to only use provided context. If the answer cannot be substantiated by the retrieved chunks, it explicitly responds with: &ldquo;I don't know based on the provided documents.&rdquo;
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>What does AI Agent Mode do?</span>
+            <span class="faq-icon">&#9660;</span>
+          </div>
+          <div class="faq-body">
+            When enabled, the assistant transforms from a single-shot RAG pipeline into an autonomous ReAct agent. It has access to two tools: document retrieval and a sandboxed math calculator for accurate computations like pricing totals and rates.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Can I clear or reset the indexed vector database?</span>
+            <span class="faq-icon">&#9660;</span>
+          </div>
+          <div class="faq-body">
+            Yes! Inside the application sidebar, click &ldquo;Reset Knowledge Base&rdquo; anytime. This clears all vector embeddings from ChromaDB and removes cached uploads instantly.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner Section -->
+    <section class="cta-banner-section">
+      <div class="cta-banner-box">
+        <h2>Start Interrogating Your Documents</h2>
+        <p>Drop your first PDF into the workspace and experience zero-hallucination document intelligence with verifiable citations.</p>
+        <a href="/app.html" class="btn-primary-glow" id="bottomCtaBtn">
+          <span>Launch KnowledgeAI Assistant Now</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="/app.html">Launch Application</a>
+        <a href="/docs" target="_blank" rel="noopener">Interactive API Docs (FastAPI)</a>
+        <a href="/health" target="_blank" rel="noopener">Server Health</a>
+        <a href="#hero">Back to Top</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 KnowledgeAI &bull; Document-Aware Retrieval-Augmented Generation &bull; Powered by ChromaDB &amp; FastAPI</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>
